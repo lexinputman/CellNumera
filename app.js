@@ -337,8 +337,12 @@ function render() {
         ${count}
         </div>
 
-        <div style="color:red;font-weight:bold">
-            ABS: ${absolute}
+        <div style="
+            color:red;
+            font-size:20px;
+            font-weight:bold;
+        ">
+            ${absolute}
         </div>
         `;
 
