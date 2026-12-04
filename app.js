@@ -1,17 +1,8 @@
-const progressBar =
-document.getElementById("progressBar");
-
-const totalText =
-document.getElementById("totalText");
-
-const wbcInput =
-document.getElementById("wbcTotal");
-
-const undoBtn =
-document.getElementById("undoBtn");
-
-const resetBtn =
-document.getElementById("resetBtn");
+const progressBar = document.getElementById("progressBar");
+const totalText = document.getElementById("totalText");
+const wbcInput = document.getElementById("wbcTotal");
+const undoBtn = document.getElementById("undoBtn");
+const resetBtn = document.getElementById("resetBtn");
 
 const shortcuts = {
     "Neutrófilos Seg.": "Q",
@@ -67,7 +58,7 @@ const cellImages = {
     "Blastos": "images/blastos.png",
     "Otros 1": "images/otros-1.png",
     "Otros 2": "images/otros-2.png",
-
+    
     "Eritroblastos (nRBC)": "images/eritroblastos.png",
     "Plaquetas": "images/plaquetas.png",
     "Campos": "images/campos.png",
@@ -87,56 +78,34 @@ Object.values(extraCells).forEach(cell => {
 let total = 0;
 
 const history = [];
-
 const totalElement = document.getElementById("total");
-const whiteCellsContainer =
-document.getElementById("whiteCells");
-
-const extraCellsContainer =
-document.getElementById("extraCells");
+const whiteCellsContainer = document.getElementById("whiteCells");
+const extraCellsContainer = document.getElementById("extraCells");
 
 // SONIDO
 
-const clickSound =
-new Audio("sonidos/click.mp3");
-
-const undoSound =
-new Audio("sonidos/deshacer.mp3");
-
-const finishSound =
-new Audio("sonidos/finalizado.mp3");
-
-const soundToggle =
-document.getElementById("soundToggle");
-
-const soundLabel =
-document.getElementById("soundLabel");
-
+const clickSound = new Audio("sonidos/click.mp3");
+const undoSound = new Audio("sonidos/deshacer.mp3");
+const finishSound = new Audio("sonidos/finalizado.mp3");
+const soundToggle = document.getElementById("soundToggle");
+const soundLabel = document.getElementById("soundLabel");
 let soundsEnabled = true;
 
 // CONFIGURACIÓN DEL SONIDO
 
-const savedSoundSetting =
-localStorage.getItem("soundsEnabled");
-
-if (
-    savedSoundSetting !== null &&
-    soundToggle
-) {
-    soundsEnabled =
-    savedSoundSetting === "true";
-
-    soundToggle.checked =
-    soundsEnabled;
-}
+const savedSoundSetting = localStorage.getItem("soundsEnabled");
+if (savedSoundSetting !== null &&
+    soundToggle) {
+        soundsEnabled =
+        savedSoundSetting === "true";
+        soundToggle.checked =
+        soundsEnabled;
+    }
 
 function updateSoundLabel() {
-
     if (!soundLabel)
         return;
-
-    soundLabel.textContent =
-    soundsEnabled
+    soundLabel.textContent = soundsEnabled
     ? "🔊 Sonido"
     : "🔇 Silencio";
 }
@@ -144,19 +113,15 @@ function updateSoundLabel() {
 updateSoundLabel();
 
 if (soundToggle) {
-
     soundToggle.addEventListener(
         "change",
         () => {
-
             soundsEnabled =
             soundToggle.checked;
-
             localStorage.setItem(
                 "soundsEnabled",
                 soundsEnabled
             );
-
             updateSoundLabel();
         }
     );
@@ -166,117 +131,89 @@ if (soundToggle) {
 // FUNCIÓN DEL SONIDO
 
 function playSound(audio) {
-
     if (!soundsEnabled)
         return;
-
-    audio.currentTime = 0;
-
-    audio.play()
-    .catch(() => {});
+        audio.currentTime = 0;
+        audio.play()
+        .catch(() => {});
 }
 
 // LÓGICA
 
 function addCell(cell, countsAsWBC) {
-
     if (countsAsWBC && total >= 100)
         return;
-
     counts[cell]++;
-
     if (countsAsWBC)
         total++;
-
     history.push({
         cell,
         countsAsWBC
     });
-
     playSound(clickSound);
-
-    if (countsAsWBC && total === 100) {
-
+        if (countsAsWBC && total === 100) {
         playSound(finishSound);
-
         alert("Conteo completado: 100 células");
     }
-
     render();
 }
 
 
 function undo() {
-
     if (history.length === 0)
         return;
-
     const lastAction = history.pop();
-
     counts[lastAction.cell]--;
-
     if (lastAction.countsAsWBC) {
         total--;
     }
-
     playSound(undoSound);
-
     render();
 }
 
 function resetCounter() {
     if (!confirm("¿Reiniciar contador?"))
         return;
-
     for (const cell in counts) {
         counts[cell] = 0;
     }
-
     total = 0;
     history.length = 0;
-
     render();
-}
-
-if (undoBtn) {
-    undoBtn.addEventListener(
-        "click",
-        undo
-    );
-}
-
-if (resetBtn) {
-    resetBtn.addEventListener(
-        "click",
-        resetCounter
-    );
-}
-
+    }
+    
+    if (undoBtn) {
+        undoBtn.addEventListener(
+            "click",
+            undo
+        );
+    }
+    if (resetBtn) {
+        resetBtn.addEventListener(
+            "click",
+            resetCounter
+        );
+    }
 render();
 
 // TECLADO
 
 document.addEventListener("keydown", event => {
-
     const key = event.key.toLowerCase();
-
     if (key === "u") {
         undo();
         return;
     }
-
     if (event.key === "Escape") {
         resetCounter();
         return;
     }
-
     if (whiteCells[key]) {
         addCell(
             whiteCells[key],
             true
         );
     }
-
     else if (extraCells[key]) {
         addCell(
             extraCells[key],
@@ -289,21 +226,15 @@ document.addEventListener("keydown", event => {
 // INTERFAZ
 
 function render() {
-
-    totalText.textContent =
-    `Total leucocitos: ${total} / 100`;
-
+    totalText.textContent = `Total leucocitos: ${total} / 100`;
     totalElement.classList.toggle(
         "alert",
         total >= 100
     );
-
     // Barra de progreso
     progressBar.style.width = `${total}%`;
-
     whiteCellsContainer.innerHTML = "";
     extraCellsContainer.innerHTML = "";
-
     for (const cell in counts) {
 
         const count = counts[cell];
@@ -360,20 +291,20 @@ function render() {
         }
         `;
 
-        // Soporte táctil y mouse
-        card.addEventListener("click", () => {
-            addCell(cell, isWhiteCell);
-        });
+    // Soporte táctil y mouse
+    card.addEventListener("click", () => {
+        addCell(cell, isWhiteCell);
+    });
 
-        if (isWhiteCell) {
-            whiteCellsContainer
-            .appendChild(card);
-        }
-        else {
-            extraCellsContainer
-            .appendChild(card);
-        }
+    if (isWhiteCell) {
+        whiteCellsContainer
+        .appendChild(card);
     }
+    else {
+        extraCellsContainer
+        .appendChild(card);
+    }
+}
 
     // Cambio de color de barra
     if (total < 75) {
