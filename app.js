@@ -301,15 +301,19 @@ function render() {
         const count =
         state.counts[cell.name];
 
-        const absolute =
-        cell.isWBC
-        ? calculateAbsolute(
-            count,
-            state.total,
-            totalWBC
-        )
-        : null;
+        let absolute = null;
 
+        if (cell.isWBC) {
+            absolute = calculateAbsolute (
+                count,
+                state.total,
+                totalWBC
+            )
+        }
+        else if (cell.name === "Plaquetas") {
+            absolute = count * 2000;
+        }
+        
         const card =
         document.createElement("div");
 
