@@ -337,13 +337,13 @@ function render() {
         ${count}
         </div>
 
-        <div style="
-            color:red;
-            font-size:20px;
-            font-weight:bold;
-        ">
-            ${absolute}
-        </div>
+        ${
+            absolute !== null
+            ? `<div class="absolute">
+            ${absolute.toLocaleString()}/µL
+            </div>`
+            : ""
+        }
         `;
 
         card.addEventListener(
