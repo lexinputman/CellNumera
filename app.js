@@ -55,23 +55,23 @@ const extraCells = {
 };
 
 const cellImages = {
-    "Neutrófilos Seg.": "imágenes/neutrofilos.png",
-    "Linfocitos": "imágenes/linfocitos.png",
-    "Monocitos": "imágenes/monocitos.png",
-    "Eosinófilos": "imágenes/eosinofilos.png",
-    "Basófilos": "imágenes/basofilos.png",
-    "Baciliformes": "imágenes/baciliformes.png",
-    "Metamielocitos": "imágenes/metamielocitos.png",
-    "Mielocitos": "imágenes/mielocitos.png",
-    "Promielocitos": "imágenes/promielocitos.png",
-    "Blastos": "imágenes/blastos.png",
-    "Otros 1": "imágenes/otros-1.png",
-    "Otros 2": "imágenes/otros-2.png",
+    "Neutrófilos Seg.": "images/neutrofilos.png",
+    "Linfocitos": "images/linfocitos.png",
+    "Monocitos": "images/monocitos.png",
+    "Eosinófilos": "images/eosinofilos.png",
+    "Basófilos": "images/basofilos.png",
+    "Baciliformes": "images/baciliformes.png",
+    "Metamielocitos": "images/metamielocitos.png",
+    "Mielocitos": "images/mielocitos.png",
+    "Promielocitos": "images/promielocitos.png",
+    "Blastos": "images/blastos.png",
+    "Otros 1": "images/otros-1.png",
+    "Otros 2": "images/otros-2.png",
 
-    "Eritroblastos (nRBC)": "imágenes/eritroblastos.png",
-    "Plaquetas": "imágenes/plaquetas.png",
-    "Campos": "imágenes/campos.png",
-    "Reticulocitos": "imágenes/reticulocitos.png"
+    "Eritroblastos (nRBC)": "images/eritroblastos.png",
+    "Plaquetas": "images/plaquetas.png",
+    "Campos": "images/campos.png",
+    "Reticulocitos": "images/reticulocitos.png"
 };
 
 const counts = {};
