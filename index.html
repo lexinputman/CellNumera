@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CellNumera</title>
+
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+        <div class="container">
+            <div class="top-bar">
+                <h1>CellNumera</h1>
+
+                <div class="sound-settings">
+                    <label class="switch">
+                        <input
+                            type="checkbox"
+                            id="soundToggle"
+                            checked>
+                        <span class="slider"></span>
+                    </label>
+                <span id="soundLabel">Sonido</span>
+            </div>
+        </div>
+
+        <div id="total" class="total">
+            <div id="progressBar" class="total-progress"></div>
+
+            <div id="totalText" class="total-text">
+                Total leucocitos: 0 / 100
+            </div>
+        </div>
+
+        <div class="absolute-counter">
+            <label for="wbcTotal">
+                Leucocitos totales (/µL):
+            </label>
+
+            <input
+                type="number"
+                id="wbcTotal"
+                placeholder="7000">
+
+            <button id="undoBtn" class="action-btn">
+                ↶
+                <span class="action-shortcut">U</span>
+            </button>
+
+            <button id="resetBtn" class="action-btn danger">
+                ↺
+                <span class="action-shortcut">Esc</span>
+            </button>
+        </div>
+
+        <h2 class="section-title">Fórmula leucocitaria</h2>
+        <div id="whiteCells" class="cells"></div>
+
+        <h2 class="section-title">Otros recuentos</h2>
+        <div id="extraCells" class="cells"></div>
+
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
