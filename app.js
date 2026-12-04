@@ -1,0 +1,451 @@
+// ======================================================
+// CONFIGURACIÓN
+// ======================================================
+
+const CELLS = [
+    {
+        name: "Neutrófilos Seg.",
+        key: "q",
+        image: "images/neutrofilos.png",
+        isWBC: true
+    },
+{
+    name: "Linfocitos",
+    key: "w",
+    image: "images/linfocitos.png",
+    isWBC: true
+},
+{
+    name: "Monocitos",
+    key: "e",
+    image: "images/monocitos.png",
+    isWBC: true
+},
+{
+    name: "Eosinófilos",
+    key: "r",
+    image: "images/eosinofilos.png",
+    isWBC: true
+},
+{
+    name: "Basófilos",
+    key: "a",
+    image: "images/basofilos.png",
+    isWBC: true
+},
+{
+    name: "Baciliformes",
+    key: "s",
+    image: "images/baciliformes.png",
+    isWBC: true
+},
+{
+    name: "Metamielocitos",
+    key: "d",
+    image: "images/metamielocitos.png",
+    isWBC: true
+},
+{
+    name: "Mielocitos",
+    key: "f",
+    image: "images/mielocitos.png",
+    isWBC: true
+},
+{
+    name: "Promielocitos",
+    key: "z",
+    image: "images/promielocitos.png",
+    isWBC: true
+},
+{
+    name: "Blastos",
+    key: "x",
+    image: "images/blastos.png",
+    isWBC: true
+},
+{
+    name: "Otros 1",
+    key: "c",
+    image: "images/otros-1.png",
+    isWBC: true
+},
+{
+    name: "Otros 2",
+    key: "v",
+    image: "images/otros-2.png",
+    isWBC: true
+},
+{
+    name: "Eritroblastos (nRBC)",
+    key: "1",
+    image: "images/eritroblastos.png",
+    isWBC: false
+},
+{
+    name: "Plaquetas",
+    key: "2",
+    image: "images/plaquetas.png",
+    isWBC: false
+},
+{
+    name: "Campos",
+    key: "3",
+    image: "images/campos.png",
+    isWBC: false
+},
+{
+    name: "Reticulocitos",
+    key: "4",
+    image: "images/reticulocitos.png",
+    isWBC: false
+}
+];
+
+// ======================================================
+// ELEMENTOS DEL DOM
+// ======================================================
+
+const progressBar = document.getElementById("progressBar");
+const totalText = document.getElementById("totalText");
+const totalElement = document.getElementById("total");
+const wbcInput = document.getElementById("wbcTotal");
+const undoBtn = document.getElementById("undoBtn");
+const resetBtn = document.getElementById("resetBtn");
+
+const whiteCellsContainer =
+document.getElementById("whiteCells");
+
+const extraCellsContainer =
+document.getElementById("extraCells");
+
+const soundToggle =
+document.getElementById("soundToggle");
+
+const soundLabel =
+document.getElementById("soundLabel");
+
+// ======================================================
+// ESTADO GLOBAL
+// ======================================================
+
+const state = {
+    total: 0,
+    history: [],
+    counts: {},
+    soundsEnabled: true
+};
+
+// ======================================================
+// ÍNDICES Y CONTADORES
+// ======================================================
+
+const cellsByKey = {};
+
+CELLS.forEach(cell => {
+    cellsByKey[cell.key] = cell;
+    state.counts[cell.name] = 0;
+});
+
+// ======================================================
+// SONIDOS
+// ======================================================
+
+const clickSound =
+new Audio("sonidos/click.mp3");
+
+const undoSound =
+new Audio("sonidos/deshacer.mp3");
+
+const finishSound =
+new Audio("sonidos/finalizado.mp3");
+
+// ======================================================
+// FUNCIONES DE SONIDO
+// ======================================================
+
+function playSound(audio) {
+    if (!state.soundsEnabled)
+        return;
+
+    audio.currentTime = 0;
+    audio.play().catch(() => {});
+}
+
+function updateSoundLabel() {
+    if (!soundLabel)
+        return;
+
+    soundLabel.textContent =
+    state.soundsEnabled
+    ? "🔊 Sonido"
+    : "🔇 Silencio";
+}
+
+// ======================================================
+// FUNCIONES DEL CONTADOR
+// ======================================================
+
+function addCell(cell) {
+
+    if (
+        cell.isWBC &&
+        state.total >= 100
+    ) {
+        return;
+    }
+
+    state.counts[cell.name]++;
+
+    if (cell.isWBC) {
+        state.total++;
+    }
+
+    state.history.push(cell);
+
+    playSound(clickSound);
+
+    if (
+        cell.isWBC &&
+        state.total === 100
+    ) {
+        playSound(finishSound);
+        alert("Conteo completado: 100 células");
+    }
+
+    render();
+}
+
+function undo() {
+
+    if (!state.history.length)
+        return;
+
+    const cell =
+    state.history.pop();
+
+    state.counts[cell.name]--;
+
+    if (cell.isWBC) {
+        state.total--;
+    }
+
+    playSound(undoSound);
+
+    render();
+}
+
+function resetCounter() {
+
+    if (!confirm("¿Reiniciar contador?"))
+        return;
+
+    Object.keys(state.counts)
+    .forEach(key => {
+        state.counts[key] = 0;
+    });
+
+    state.total = 0;
+    state.history = [];
+
+    render();
+}
+
+// ======================================================
+// CÁLCULOS
+// ======================================================
+
+function calculateAbsolute(
+    count,
+    total,
+    totalWBC
+) {
+
+    if (
+        total <= 0 ||
+        totalWBC <= 0
+    ) {
+        return null;
+    }
+
+    return Math.round(
+        (count / total) *
+        totalWBC
+    );
+}
+
+// ======================================================
+// RENDER
+// ======================================================
+
+function render() {
+
+    totalText.textContent =
+    `Total leucocitos: ${state.total} / 100`;
+
+    totalElement.classList.toggle(
+        "alert",
+        state.total >= 100
+    );
+
+    progressBar.style.width =
+    `${state.total}%`;
+
+    whiteCellsContainer.innerHTML = "";
+    extraCellsContainer.innerHTML = "";
+
+    const totalWBC =
+    parseInt(wbcInput.value) || 0;
+
+    CELLS.forEach(cell => {
+
+        const count =
+        state.counts[cell.name];
+
+        const absolute =
+        cell.isWBC
+        ? calculateAbsolute(
+            count,
+            state.total,
+            totalWBC
+        )
+        : null;
+
+        const card =
+        document.createElement("div");
+
+        card.className = "card";
+
+        card.innerHTML = `
+        <div class="icon-container">
+        <img
+        src="${cell.image}"
+        alt="${cell.name}"
+        class="cell-icon"
+        >
+        <div class="shortcut-badge">
+        ${cell.key.toUpperCase()}
+        </div>
+        </div>
+
+        <h2>${cell.name}</h2>
+
+        <div class="count">
+        ${count}
+        </div>
+
+        ${
+            absolute !== null
+            ? `<div class="absolute">
+            ${absolute.toLocaleString()}/µL
+            </div>`
+            : ""
+        }
+        `;
+
+        card.addEventListener(
+            "click",
+            () => addCell(cell)
+        );
+
+        (
+            cell.isWBC
+            ? whiteCellsContainer
+            : extraCellsContainer
+        ).appendChild(card);
+    });
+
+    if (state.total < 75) {
+        progressBar.style.background =
+        "#2563eb";
+    }
+    else if (state.total < 100) {
+        progressBar.style.background =
+        "#f59e0b";
+    }
+    else {
+        progressBar.style.background =
+        "#16a34a";
+    }
+}
+
+// ======================================================
+// EVENTOS
+// ======================================================
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        const key =
+        event.key.toLowerCase();
+
+        if (key === "u") {
+            undo();
+            return;
+        }
+
+        if (key === "escape") {
+            resetCounter();
+            return;
+        }
+
+        const cell =
+        cellsByKey[key];
+
+        if (cell) {
+            addCell(cell);
+        }
+    }
+);
+
+undoBtn?.addEventListener(
+    "click",
+    undo
+);
+
+resetBtn?.addEventListener(
+    "click",
+    resetCounter
+);
+
+soundToggle?.addEventListener(
+    "change",
+    () => {
+        state.soundsEnabled =
+        soundToggle.checked;
+
+        localStorage.setItem(
+            "soundsEnabled",
+            state.soundsEnabled
+        );
+
+        updateSoundLabel();
+    }
+);
+
+// ======================================================
+// INICIALIZACIÓN
+// ======================================================
+
+state.soundsEnabled =
+localStorage.getItem(
+    "soundsEnabled"
+) !== "false";
+
+if (soundToggle) {
+    soundToggle.checked =
+    state.soundsEnabled;
+}
+
+updateSoundLabel();
+render();
+
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker
+    .register("./sw.js")
+    .then(() => {
+        console.log(
+            "Service Worker registrado"
+        );
+    });
+}
