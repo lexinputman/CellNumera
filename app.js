@@ -340,8 +340,8 @@ function render() {
         ${
             absolute !== null
             ? `<div class="absolute">
-            ${absolute.toLocaleString()}/µL
-            </div>`
+               ${absolute.toLocaleString()}/µL
+               </div>`
             : ""
         }
         `;
