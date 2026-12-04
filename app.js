@@ -393,10 +393,7 @@ function render() {
 
 render();
 
-if (
-    "serviceWorker"
-    in navigator
-) {
+if ("serviceWorker" in navigator) {
 
     navigator.serviceWorker
     .register("./sw.js")
