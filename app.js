@@ -258,7 +258,202 @@ function resetCounter() {
 // ======================================================
 
 function exportPDF() {
-    alert("PDF");
+
+    const totalWBC =
+    parseInt(wbcInput.value) || 0;
+
+    const now = new Date();
+
+    const fecha =
+    now.toLocaleString(
+        "es-CL",
+        {
+            dateStyle: "full",
+            timeStyle: "short"
+        }
+    );
+
+    const nombreArchivo =
+    `CellNumera_${
+        now.getFullYear()
+    }-${
+        String(now.getMonth() + 1).padStart(2,"0")
+    }-${
+        String(now.getDate()).padStart(2,"0")
+    }_${
+        String(now.getHours()).padStart(2,"0")
+    }-${
+        String(now.getMinutes()).padStart(2,"0")
+    }.pdf`;
+
+    let filasLeucocitos = "";
+
+    CELLS
+    .filter(cell => cell.isWBC)
+    .forEach(cell => {
+
+        const count =
+        state.counts[cell.name];
+
+        if (count === 0) {
+            return;
+        }
+
+        const porcentaje =
+        (
+            (count / state.total) * 100
+        ).toFixed(1);
+
+        const absoluto =
+        calculateAbsolute(
+            count,
+            state.total,
+            totalWBC
+        ) || 0;
+
+        filasLeucocitos += `
+        <tr>
+        <td>${cell.name}</td>
+        <td>${porcentaje}%</td>
+        <td>${absoluto.toLocaleString()}/µL</td>
+        </tr>
+        `;
+    });
+
+    const plaquetas =
+    state.counts["Plaquetas"] * 2000;
+
+    const reticulocitos =
+    (
+        state.counts["Reticulocitos"] / 10
+    ).toFixed(1);
+
+    const contenido = document.createElement("div");
+
+    contenido.innerHTML = `
+    <style>
+
+    body {
+        font-family: Arial, sans-serif;
+        color: #222;
+    }
+
+    h1 {
+        text-align: center;
+        color: #9E158D;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        text-align: center;
+        color: #666;
+        margin-bottom: 30px;
+    }
+
+    .section {
+        margin-top: 25px;
+    }
+
+    .section h2 {
+        border-bottom: 2px solid #9E158D;
+        padding-bottom: 5px;
+        color: #9E158D;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    th {
+        background: #9E158D;
+        color: white;
+    }
+
+    th, td {
+        padding: 10px;
+        border: 1px solid #ccc;
+        text-align: left;
+    }
+
+    .result-box {
+        margin-top: 15px;
+        padding: 15px;
+        background: #f6f6f6;
+        border-left: 5px solid #9E158D;
+    }
+
+    </style>
+
+    <h1>CellNumera</h1>
+
+    <div class="subtitle">
+    ${fecha}
+    </div>
+
+    <div class="section">
+    <h2>Recuento total de leucocitos</h2>
+
+    <div class="result-box">
+    ${totalWBC.toLocaleString()}/µL
+    </div>
+    </div>
+
+    <div class="section">
+    <h2>Fórmula leucocitaria</h2>
+
+    <table>
+    <thead>
+    <tr>
+    <th>Célula</th>
+    <th>Relativo (%)</th>
+    <th>Absoluto (/µL)</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    ${filasLeucocitos}
+    </tbody>
+    </table>
+    </div>
+
+    <div class="section">
+    <h2>Recuento plaquetario</h2>
+
+    <div class="result-box">
+    ${plaquetas.toLocaleString()}/µL
+    </div>
+    </div>
+
+    <div class="section">
+    <h2>Reticulocitos</h2>
+
+    <div class="result-box">
+    ${reticulocitos}%
+    </div>
+    </div>
+    `;
+
+    html2pdf()
+    .set({
+        margin: 10,
+        filename: nombreArchivo,
+        image: {
+            type: "jpeg",
+            quality: 1
+        },
+        html2canvas: {
+            scale: 2
+        },
+        jsPDF: {
+            unit: "mm",
+            format: "a4",
+                orientation: "portrait"
+        }
+    })
+    .from(contenido)
+    .save();
 }
 
 // ======================================================
