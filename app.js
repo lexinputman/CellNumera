@@ -454,26 +454,14 @@ html2pdf()
         }
     })
     .from(contenido)
-    .outputPdf("blob")
-    .then(blob => {
-
-        const url =
-        URL.createObjectURL(blob);
-
-        window.open(url, "_blank");
-
+    .save()
+    .then(() => {
         contenido.remove();
-
     })
     .catch(error => {
-
         contenido.remove();
-
         console.error(error);
-
-        alert(
-            "Error al generar PDF"
-        );
+        alert("Error al generar PDF");
     });
 
 // ======================================================
