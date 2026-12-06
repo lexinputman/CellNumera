@@ -124,6 +124,9 @@ document.getElementById("soundToggle");
 const soundLabel =
 document.getElementById("soundLabel");
 
+const pdfBtn =
+document.getElementById("pdfBtn");
+
 // ======================================================
 // ESTADO GLOBAL
 // ======================================================
@@ -251,6 +254,234 @@ function resetCounter() {
 }
 
 // ======================================================
+// FUNCIÓN DEL EXPORTADOR A PDF
+// ======================================================
+
+function exportPDF() {
+
+    const totalWBC =
+    parseInt(wbcInput.value) || 0;
+
+    const fecha =
+    new Date().toLocaleString(
+        "es-CL",
+        {
+            dateStyle: "full",
+            timeStyle: "short"
+        }
+    );
+
+    const nombreArchivo =
+    `CellNumera_${
+        new Date()
+        .toISOString()
+        .replace(/:/g, "-")
+        .slice(0, 19)
+    }.pdf`;
+
+    let filasLeucocitos = "";
+
+    CELLS
+    .filter(cell => cell.isWBC)
+    .forEach(cell => {
+
+        const count =
+        state.counts[cell.name];
+
+        if (count === 0) {
+            return;
+        }
+
+        const porcentaje =
+        (
+            (count / state.total) * 100
+        ).toFixed(1);
+
+        const absoluto =
+        calculateAbsolute(
+            count,
+            state.total,
+            totalWBC
+        ) || 0;
+
+        filasLeucocitos += `
+        <tr>
+        <td>${cell.name}</td>
+        <td>${porcentaje}%</td>
+        <td>${absoluto.toLocaleString()}/µL</td>
+        </tr>
+        `;
+    });
+
+    const plaquetas =
+    state.counts["Plaquetas"] * 2000;
+
+    const reticulocitos =
+    (
+        state.counts["Reticulocitos"] / 10
+    ).toFixed(1);
+
+    const win =
+    window.open("", "_blank");
+
+    win.document.write(`
+    <!DOCTYPE html>
+    <html lang="es">
+
+    <head>
+
+    <meta charset="UTF-8">
+
+    <title>${nombreArchivo}</title>
+
+    <style>
+
+    body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+        color: #222;
+    }
+
+    h1 {
+        text-align: center;
+        color: #9E158D;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        text-align: center;
+        color: #666;
+        margin-bottom: 30px;
+    }
+
+    .section {
+        margin-top: 25px;
+    }
+
+    .section h2 {
+        border-bottom: 2px solid #9E158D;
+        padding-bottom: 5px;
+        color: #9E158D;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    th {
+        background: #9E158D;
+        color: white;
+    }
+
+    th,
+    td {
+        padding: 10px;
+        border: 1px solid #ccc;
+        text-align: left;
+    }
+
+    .result-box {
+        margin-top: 15px;
+        padding: 15px;
+        background: #f6f6f6;
+        border-left: 5px solid #9E158D;
+    }
+
+    @media print {
+
+        body {
+            margin: 20px;
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+    }
+
+    </style>
+
+    </head>
+
+    <body>
+
+    <h1>CellNumera</h1>
+
+    <div class="subtitle">
+        Generado el ${fecha}
+    </div>
+
+    <div class="section">
+
+    <h2>Recuento total de leucocitos</h2>
+
+    <div class="result-box">
+    ${totalWBC.toLocaleString()}/µL
+    </div>
+
+    </div>
+
+    <div class="section">
+
+    <h2>Fórmula leucocitaria</h2>
+
+    <table>
+
+    <thead>
+    <tr>
+    <th>Célula</th>
+    <th>Relativo (%)</th>
+    <th>Absoluto (/µL)</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    ${filasLeucocitos}
+    </tbody>
+
+    </table>
+
+    </div>
+
+    <div class="section">
+
+    <h2>Recuento plaquetario</h2>
+
+    <div class="result-box">
+    ${plaquetas.toLocaleString()}/µL
+    </div>
+
+    </div>
+
+    <div class="section">
+
+    <h2>Reticulocitos</h2>
+
+    <div class="result-box">
+    ${reticulocitos}%
+    </div>
+
+    </div>
+
+    </body>
+
+    </html>
+    `);
+
+    win.document.close();
+
+    setTimeout(() => {
+        win.print();
+    }, 500);
+
+    win.onafterprint = () => {
+        win.close();
+    };
+}
+
+// ======================================================
 // CÁLCULOS
 // ======================================================
 
@@ -301,19 +532,41 @@ function render() {
         const count =
         state.counts[cell.name];
 
-        let absolute = null;
+        let resultText = null;
 
         if (cell.isWBC) {
-            absolute = calculateAbsolute (
+
+            const absolute =
+            calculateAbsolute(
                 count,
                 state.total,
                 totalWBC
-            )
+            );
+
+            if (absolute !== null) {
+                resultText =
+                `${absolute.toLocaleString()}/µL`;
+            }
         }
+
         else if (cell.name === "Plaquetas") {
-            absolute = count * 2000;
+
+            const platelets =
+            count * 2000;
+
+            resultText =
+            `${platelets.toLocaleString()}/µL`;
         }
-        
+
+        else if (cell.name === "Reticulocitos") {
+
+            const percentage =
+            count / 10;
+
+            resultText =
+            `${percentage.toFixed(1)}%`;
+        }
+
         const card =
         document.createElement("div");
 
@@ -326,6 +579,7 @@ function render() {
         alt="${cell.name}"
         class="cell-icon"
         >
+
         <div class="shortcut-badge">
         ${cell.key.toUpperCase()}
         </div>
@@ -338,9 +592,9 @@ function render() {
         </div>
 
         ${
-            absolute !== null
+            resultText
             ? `<div class="absolute">
-            ${absolute.toLocaleString()}/µL
+            ${resultText}
             </div>`
             : ""
         }
@@ -356,19 +610,26 @@ function render() {
             ? whiteCellsContainer
             : extraCellsContainer
         ).appendChild(card);
+
     });
 
     if (state.total < 75) {
+
         progressBar.style.background =
         "#2563eb";
+
     }
     else if (state.total < 100) {
+
         progressBar.style.background =
         "#f59e0b";
+
     }
     else {
+
         progressBar.style.background =
         "#16a34a";
+
     }
 }
 
@@ -410,6 +671,11 @@ undoBtn?.addEventListener(
 resetBtn?.addEventListener(
     "click",
     resetCounter
+);
+
+pdfBtn?.addEventListener(
+    "click",
+    exportPDF
 );
 
 soundToggle?.addEventListener(

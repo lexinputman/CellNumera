@@ -343,3 +343,9 @@ height: 44px;
     font-weight: bold;
 }
 
+.pdf-btn {
+    margin-left: auto;
+    width: 70px;
+    font-size: 0.9rem;
+    background: #059669;
+}
