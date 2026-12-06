@@ -258,7 +258,7 @@ function resetCounter() {
 // ======================================================
 
 function exportPDF() {
-    alert(typeof html2pdf);
+    alert(PDF Descargado);
     
     const totalWBC =
     parseInt(wbcInput.value) || 0;
