@@ -262,8 +262,10 @@ function exportPDF() {
     const totalWBC =
     parseInt(wbcInput.value) || 0;
 
+    const now = new Date();
+
     const fecha =
-    new Date().toLocaleString(
+    now.toLocaleString(
         "es-CL",
         {
             dateStyle: "full",
@@ -273,10 +275,15 @@ function exportPDF() {
 
     const nombreArchivo =
     `CellNumera_${
-        new Date()
-        .toISOString()
-        .replace(/:/g, "-")
-        .slice(0, 19)
+        now.getFullYear()
+    }-${
+        String(now.getMonth() + 1).padStart(2,"0")
+    }-${
+        String(now.getDate()).padStart(2,"0")
+    }_${
+        String(now.getHours()).padStart(2,"0")
+    }-${
+        String(now.getMinutes()).padStart(2,"0")
     }.pdf`;
 
     let filasLeucocitos = "";
@@ -321,24 +328,13 @@ function exportPDF() {
         state.counts["Reticulocitos"] / 10
     ).toFixed(1);
 
-    const win =
-    window.open("", "_blank");
+    const contenido = document.createElement("div");
 
-    win.document.write(`
-    <!DOCTYPE html>
-    <html lang="es">
-
-    <head>
-
-    <meta charset="UTF-8">
-
-    <title>${nombreArchivo}</title>
-
+    contenido.innerHTML = `
     <style>
 
     body {
         font-family: Arial, sans-serif;
-        margin: 40px;
         color: #222;
     }
 
@@ -375,8 +371,7 @@ function exportPDF() {
         color: white;
     }
 
-    th,
-    td {
+    th, td {
         padding: 10px;
         border: 1px solid #ccc;
         text-align: left;
@@ -389,46 +384,26 @@ function exportPDF() {
         border-left: 5px solid #9E158D;
     }
 
-    @media print {
-
-        body {
-            margin: 20px;
-        }
-
-        h1 {
-            margin-top: 0;
-        }
-
-    }
-
     </style>
-
-    </head>
-
-    <body>
 
     <h1>CellNumera</h1>
 
     <div class="subtitle">
-        Generado el ${fecha}
+    ${fecha}
     </div>
 
     <div class="section">
-
     <h2>Recuento total de leucocitos</h2>
 
     <div class="result-box">
     ${totalWBC.toLocaleString()}/µL
     </div>
-
     </div>
 
     <div class="section">
-
     <h2>Fórmula leucocitaria</h2>
 
     <table>
-
     <thead>
     <tr>
     <th>Célula</th>
@@ -440,45 +415,45 @@ function exportPDF() {
     <tbody>
     ${filasLeucocitos}
     </tbody>
-
     </table>
-
     </div>
 
     <div class="section">
-
     <h2>Recuento plaquetario</h2>
 
     <div class="result-box">
     ${plaquetas.toLocaleString()}/µL
     </div>
-
     </div>
 
     <div class="section">
-
     <h2>Reticulocitos</h2>
 
     <div class="result-box">
     ${reticulocitos}%
     </div>
-
     </div>
+    `;
 
-    </body>
-
-    </html>
-    `);
-
-    win.document.close();
-
-    setTimeout(() => {
-        win.print();
-    }, 500);
-
-    win.onafterprint = () => {
-        win.close();
-    };
+    html2pdf()
+    .set({
+        margin: 10,
+        filename: nombreArchivo,
+        image: {
+            type: "jpeg",
+            quality: 1
+        },
+        html2canvas: {
+            scale: 2
+        },
+        jsPDF: {
+            unit: "mm",
+            format: "a4",
+                orientation: "portrait"
+        }
+    })
+    .from(contenido)
+    .save();
 }
 
 // ======================================================
