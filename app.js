@@ -273,7 +273,6 @@ function exportPDF() {
             timeStyle: "short"
         }
     );
-}
 
     const nombreArchivo =
     `CellNumera_${
