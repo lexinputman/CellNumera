@@ -435,8 +435,9 @@ function exportPDF() {
     </div>
     </div>
     `;
+document.body.appendChild(contenido);
 
-    html2pdf()
+html2pdf()
     .set({
         margin: 10,
         filename: nombreArchivo,
@@ -450,12 +451,31 @@ function exportPDF() {
         jsPDF: {
             unit: "mm",
             format: "a4",
-                orientation: "portrait"
+            orientation: "portrait"
         }
     })
     .from(contenido)
-    .save();
-}
+    .save()
+    .then(() => {
+
+        contenido.remove();
+
+        alert(
+            "PDF descargado correctamente"
+        );
+
+    })
+    .catch(error => {
+
+        contenido.remove();
+
+        console.error(error);
+
+        alert(
+            "Error al generar PDF"
+        );
+
+    });
 
 // ======================================================
 // CÁLCULOS
