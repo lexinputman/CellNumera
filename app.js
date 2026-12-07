@@ -430,9 +430,8 @@ function exportPDF() {
     </div>
     </div>
 
-    <div class="section">
+    <div class="section ios-last-section">
     <h2>Reticulocitos</h2>
-
     <div class="result-box">
     ${reticulocitos}%
     </div>
