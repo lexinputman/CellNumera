@@ -15,7 +15,7 @@ La aplicación es multiplataforma y puede utilizarse tanto en computadores como 
 - Generación de tablas de resultados
 - Descarga de resultados generados
 
-![[preview/contador.png]] ![[preview/resultados.png]]
+![[contador.png]] ![[resultados.png]]
 
 ## Instalación
 CellNumera se encuentra disponible a través de GitHub Pages:
