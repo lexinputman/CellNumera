@@ -40,3 +40,14 @@ También puede instalarse como una Aplicación Web Progresiva (PWA) en dispositi
 | Brave | ⚠️ Sin verificar |
 | Opera | ⚠️ Sin verificar |
 | Safari | ⚠️ Sin verificar |
+
+## Otros aspectos sobre el proyecto
+El código de CellNumera fue desarrollado en gran parte mediante programación asistida por IA (también llamado "*Vibe Coding*"), utilizando Microsoft Copilot 365 para ello. Sin embargo, aspectos artísticos como las células o los sonidos incorporados fueron de elaboración propia (Apreciable sobre todo en los modelos de las células).
+
+Este proyecto comenzó como una necesidad de un software para el recuento de células sanguíneas que contemple todas las células abordadas en los ramos que actualmente me encuentro cursando, además de tener una comodidad similar a un piano hematológico mediante un teclado de escritura.
+
+Me he inspirado de contadores disponibles en la Google Play Store como "Haematology Counter" o "Cell Counter".
+
+Si eres estudiante o actualmente trabajas en un laboratorio de Hematología observando frotis sanguíneos, espero que esto pueda serte de ayuda.
+
+Que tengas un buen día c:
