@@ -19,13 +19,18 @@ La aplicación es multiplataforma y puede utilizarse tanto en computadores como 
 - Generación de tablas de resultados
 - Descarga de resultados generados
 
-<p align="center">
-  <img src="preview/contador.png" alt="Contador" height="400">
-  <img src="preview/resultados.png" alt="Resultados" height="400">
+<p align="center"> 
+  
+  ### Contador
+ > <img src="preview/contador.png" alt="Contador" height="400">
+
+  ### Resultados
+ > <img src="preview/resultados.png" alt="Resultados" height="400">
+
 </p>
 
 ## Instalación
-CellNumera se encuentra disponible a través de GitHub Pages:
+CellNumera se encuentra disponible a través de GitHub Pages para utilizarse directamente desde el navegador:
 
 >https://lexinputman.github.io/CellNumera/
 
