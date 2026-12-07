@@ -436,24 +436,17 @@ function exportPDF() {
     `;
 
     html2pdf()
-    .set({
-        margin: 10,
-        filename: nombreArchivo,
-        image: {
-            type: "jpeg",
-            quality: 1
-        },
-        html2canvas: {
-            scale: 2
-        },
-        jsPDF: {
-            unit: "mm",
-            format: "a4",
-                orientation: "portrait"
-        }
-    })
+    .set(...)
     .from(contenido)
-    .save();
+    .outputPdf('blob')
+    .then(blob => {
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = nombreArchivo;
+        a.click();
+    });
 }
 
 // ======================================================
