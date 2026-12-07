@@ -388,6 +388,10 @@ function exportPDF() {
         border-left: 5px solid #9E158D;
     }
 
+    .ios-last-section {
+        margin-bottom: 40px;
+    }
+
     </style>
 
     <h1>CellNumera</h1>
