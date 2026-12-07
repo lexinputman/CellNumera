@@ -351,7 +351,7 @@ height: 44px;
     background: #059669;
 }
 
-.ios body {
+html.ios body {
     padding-top:
         calc(
             env(safe-area-inset-top, 0px)
