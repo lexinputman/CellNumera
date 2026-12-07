@@ -215,6 +215,10 @@ function addCell(cell) {
         alert("Conteo completado: 100 células");
     }
 
+    if (isIOS) {
+        document.documentElement.classList.add("ios");
+    }
+        
     render();
 }
 
@@ -444,7 +448,9 @@ const pdf = html2pdf()
             quality: 1
         },
         html2canvas: {
-            scale: 2
+            scale: isIOS ? 1.5 : 2,
+            useCORS: true,
+            scrollY: 0
         },
         jsPDF: {
             unit: "mm",
@@ -458,14 +464,19 @@ const isFirefoxAndroid =
     /Android/i.test(navigator.userAgent) &&
     /Firefox/i.test(navigator.userAgent);
 
-    if (isFirefoxAndroid) {
-        pdf.outputPdf("blob").then(blob => {
-            const url = URL.createObjectURL(blob);
-            window.open(url, "_blank");
-        });
-    } else {
-        pdf.save();
-    }
+const isIOS =
+    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" &&
+     navigator.maxTouchPoints > 1);
+    
+    if (isFirefoxAndroid || isIOS) {
+    pdf.outputPdf("blob").then(blob => {
+        const url = URL.createObjectURL(blob);
+        window.open(url, "_blank");
+    });
+} else {
+    pdf.save();
+}
 
 }
 
