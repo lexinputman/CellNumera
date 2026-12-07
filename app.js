@@ -138,6 +138,17 @@ const state = {
     soundsEnabled: true
 };
 
+const isFirefoxAndroid =
+    /Android/i.test(navigator.userAgent) &&
+    /Firefox/i.test(navigator.userAgent);
+
+const isIOS =
+    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (
+        navigator.platform === "MacIntel" &&
+        navigator.maxTouchPoints > 1
+    );
+
 // ======================================================
 // ÍNDICES Y CONTADORES
 // ======================================================
@@ -213,10 +224,6 @@ function addCell(cell) {
     ) {
         playSound(finishSound);
         alert("Conteo completado: 100 células");
-    }
-
-    if (isIOS) {
-        document.documentElement.classList.add("ios");
     }
         
     render();
@@ -462,15 +469,6 @@ const pdf = html2pdf()
         }
     })
     .from(contenido);
-
-const isFirefoxAndroid =
-    /Android/i.test(navigator.userAgent) &&
-    /Firefox/i.test(navigator.userAgent);
-
-const isIOS =
-    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-    (navigator.platform === "MacIntel" &&
-     navigator.maxTouchPoints > 1);
     
     if (isFirefoxAndroid || isIOS) {
     pdf.outputPdf("blob").then(blob => {
@@ -710,6 +708,11 @@ if (soundToggle) {
 }
 
 updateSoundLabel();
+
+if (isIOS) {
+    document.documentElement.classList.add("ios");
+}
+
 render();
 
 if ("serviceWorker" in navigator) {
