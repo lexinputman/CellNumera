@@ -40,10 +40,10 @@ También puede instalarse como una Aplicación Web Progresiva (PWA) en dispositi
 |-----------|---------------|
 | Google Chrome | ✅ Verificada |
 | Mozilla Firefox | ✅ Verificada |
-| Microsoft Edge | ⚠️ Sin verificar |
-| Brave | ⚠️ Sin verificar |
-| Opera | ⚠️ Sin verificar |
-| Safari | ⚠️ Sin verificar |
+| Microsoft Edge | ✅ Verificada |
+| Brave | ✅ Verificada |
+| Opera | ✅ Verificada |
+| Safari | ✅ Verificada |
 
 ## Otros aspectos sobre el proyecto
 El código de CellNumera fue desarrollado en gran parte mediante programación asistida por IA (también llamado "*Vibe Coding*"), utilizando Microsoft Copilot 365 para ello. Sin embargo, aspectos artísticos como las células o los sonidos incorporados fueron de elaboración propia (Apreciable sobre todo en los modelos de las células).
