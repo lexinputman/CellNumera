@@ -435,7 +435,7 @@ function exportPDF() {
     </div>
     `;
 
-    html2pdf()
+const pdf = html2pdf()
     .set({
         margin: 10,
         filename: nombreArchivo,
@@ -449,11 +449,24 @@ function exportPDF() {
         jsPDF: {
             unit: "mm",
             format: "a4",
-                orientation: "portrait"
+            orientation: "portrait"
         }
     })
-    .from(contenido)
-    .save();
+    .from(contenido);
+
+const isFirefoxAndroid =
+    /Android/i.test(navigator.userAgent) &&
+    /Firefox/i.test(navigator.userAgent);
+
+    if (isFirefoxAndroid) {
+        pdf.outputPdf("blob").then(blob => {
+            const url = URL.createObjectURL(blob);
+            window.open(url, "_blank");
+        });
+    } else {
+        pdf.save();
+    }
+
 }
 
 // ======================================================
