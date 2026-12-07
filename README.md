@@ -1,6 +1,7 @@
 <p align="center">
   <img src="images/neutrofilos.png" alt="Logo" height="800">
 </p>
+
 # CellNumera
 CellNumera es una herramienta de gratis y de código abierto diseñada para agilizar el registro y cálculo de células sanguíneas durante la observación de frotis sanguíneos.
 
