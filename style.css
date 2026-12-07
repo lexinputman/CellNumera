@@ -350,3 +350,11 @@ height: 44px;
     font-size: 0.9rem;
     background: #059669;
 }
+
+.ios body {
+    padding-top:
+        calc(
+            env(safe-area-inset-top, 0px)
+            + 10px
+        );
+}
