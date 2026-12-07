@@ -15,15 +15,21 @@ La aplicación es multiplataforma y puede utilizarse tanto en computadores como 
 - Generación de tablas de resultados
 - Descarga de resultados generados
 
-![Contador](preview/contador.png)
-![Resultados](preview/resultados.png)
+<p align="center">
+  <img src="preview/contador.png" alt="Contador" height="400">
+  <img src="preview/resultados.png" alt="Resultados" height="400">
+</p>
 
 ## Instalación
 CellNumera se encuentra disponible a través de GitHub Pages:
 
 >https://lexinputman.github.io/CellNumera/
 
-También puede instalarse como una Aplicación Web Progresiva (PWA) en dispositivos móviles, permitiendo su utilización sin necesidad de conexión a internet. 
+También puede instalarse como una Aplicación Web Progresiva (PWA) en dispositivos móviles, permitiendo su utilización sin necesidad de conexión a internet.
+
+<p align="center">
+  <img src="preview/PWA-firefox.png" alt="Contador" height="800">
+</p>
 
 ## Compatibilidad con Navegadores Web
 | Navegador | Compatibilidad |
