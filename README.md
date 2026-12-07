@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="images/neutrofilos.png" alt="Logo" height="800">
+</p>
 # CellNumera
 CellNumera es una herramienta de gratis y de código abierto diseñada para agilizar el registro y cálculo de células sanguíneas durante la observación de frotis sanguíneos.
 
@@ -28,7 +31,7 @@ CellNumera se encuentra disponible a través de GitHub Pages:
 También puede instalarse como una Aplicación Web Progresiva (PWA) en dispositivos móviles, permitiendo su utilización sin necesidad de conexión a internet.
 
 <p align="center">
-  <img src="preview/PWA-firefox.png" alt="Contador" height="800">
+  <img src="preview/PWA-firefox.png" alt="Firefox" height="800">
 </p>
 
 ## Compatibilidad con Navegadores Web
